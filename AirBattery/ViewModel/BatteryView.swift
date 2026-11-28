@@ -7,6 +7,56 @@
 
 import SwiftUI
 
+/// 팝업·메뉴바 크기를 한 곳에서 조정하기 위한 상수 (오너 개인용 컴팩트 레이아웃)
+enum Compact {
+    // MARK: 팝업 (기기 목록)
+    static let popoverWidth: CGFloat = 260   // 원본 352
+    static let rowHeight: CGFloat = 18       // 행 내용 높이, 원본 24
+    static let rowVPadding: CGFloat = 3      // 원본 6
+    static let rowHPadding: CGFloat = 8      // 원본 10
+    static let nameGap: CGFloat = 4          // 아이콘↔이름 간격, 원본 7
+    static let deviceIcon: CGFloat = 16      // 원본 22
+    static let actionIcon: CGFloat = 15      // hover 시 버튼, 원본 18
+    static let nameFont: CGFloat = 12
+    static let detailFont: CGFloat = 11
+    static let badgeFont: CGFloat = 9        // 원본 10
+    static let toolbarIcon: CGFloat = 11     // 원본 14
+    static let toolbarGap: CGFloat = 3
+    static let edgeSpacer: CGFloat = 4       // 팝업 상·하단 여백, 원본 8.5
+    static let groupGap: CGFloat = 6         // Nearcast 그룹 간격, 원본 8
+    /// 행 하나가 차지하는 높이 (내용 + 상하 패딩 + Divider 1px)
+    static let rowPitch: CGFloat = rowHeight + rowVPadding * 2 + 1
+    /// 목록 외 크롬(상하 여백 + 툴바) 높이
+    static let chromeHeight: CGFloat = edgeSpacer * 2 + toolbarIcon + toolbarGap + 2
+
+    // MARK: 메뉴바 아이템
+    static let statusBarHeight: CGFloat = 21.5
+    static let statusBarSpacing: CGFloat = 2   // % 텍스트↔배터리 아이콘, 원본 4
+    static let statusBarPadding: CGFloat = 3   // 좌우 여백 (한쪽)
+    static let statusBarFont: CGFloat = 11
+    static let batteryIconWidth: CGFloat = 25.5 // batt_outline (51px @2x)
+    static let iosBatteryIconWidth: CGFloat = 27
+    static let noBatteryIcon: CGFloat = 16
+
+    /// 메뉴바 아이템 폭을 내용에 맞춰 계산한다 (원본은 76/42/36 고정)
+    static func statusBarWidth(for item: iBattery) -> CGFloat {
+        let intBattOnStatusBar = ud.object(forKey: "intBattOnStatusBar") as? Bool ?? true
+        guard item.hasBattery && intBattOnStatusBar else {
+            return ceil(noBatteryIcon + statusBarPadding * 2)
+        }
+        let iosStyle = ud.bool(forKey: "iosBatteryStyle")
+        let percentMode = ud.string(forKey: "batteryPercent") ?? "outside"
+        let hideLevel = ud.object(forKey: "hideLevel") as? Int ?? 90
+        var width = (iosStyle ? iosBatteryIconWidth : batteryIconWidth) + statusBarPadding * 2
+        if percentMode == "outside" && !(item.batteryLevel > hideLevel) {
+            let text = "\(item.batteryLevel)%" as NSString
+            let textWidth = text.size(withAttributes: [.font: NSFont.systemFont(ofSize: statusBarFont)]).width
+            width += ceil(textWidth) + statusBarSpacing
+        }
+        return ceil(width)
+    }
+}
+
 struct BatteryView: View {
     var item: Device
     var body: some View {
@@ -64,10 +114,10 @@ struct mainBatteryView: View {
     @State var factor = 0.0
     
     var body: some View {
-        HStack(alignment: .center, spacing:4){
+        HStack(alignment: .center, spacing: Compact.statusBarSpacing){
             if item.hasBattery && intBattOnStatusBar {
                 if batteryPercent == "outside" && !(item.batteryLevel > hideLevel) {
-                    Text("\(item.batteryLevel)%").font(.system(size: 11))
+                    Text("\(item.batteryLevel)%").font(.system(size: Compact.statusBarFont))
                 }
                 if !iosBatteryStyle {
                     let width = round(max(2, min(19, Double(item.batteryLevel)/100*19)))
@@ -146,14 +196,13 @@ struct mainBatteryView: View {
                 Image("bolt.square.fill")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 16, height: 16)
+                    .frame(width: Compact.noBatteryIcon, height: Compact.noBatteryIcon)
             }
         }
         .onReceive(dockTimer) { t in refeshPinnedBar() }
         .onReceive(mainTimer) { t in
             if item.hasBattery {
                 InternalBattery.status = getPowerState()
-                let width = statusBarItem.button?.frame.size.width
                 if intBattOnStatusBar {
                     if test_debug {
                         InternalBattery.status = iBattery(hasBattery: test_hasib, isCharging: !test_full, isCharged: false, acPowered: test_ac, timeLeft: "", batteryLevel: test_iblevel)
@@ -161,24 +210,13 @@ struct mainBatteryView: View {
                         InternalBattery.status = getPowerState()
                     }
                     item = InternalBattery.status
-                    if batteryPercent != "outside" {
-                        if width != 42 { setStatusBar(width: 42) }
-                    } else {
-                        if item.batteryLevel > hideLevel {
-                            if width != 42 { setStatusBar(width: 42) }
-                        } else {
-                            if width != 76 { setStatusBar(width: 76) }
-                        }
-                    }
-                } else {
-                    if width != 36 { setStatusBar(width: 36) }
                 }
+                setStatusBarIfNeeded(for: item)
             } else {
                 if test_debug {
-                    let width = statusBarItem.button?.frame.size.width
-                    if width != 36 { setStatusBar(width: 36) }
                     InternalBattery.status = iBattery(hasBattery: test_hasib, isCharging: !test_full, isCharged: false, acPowered: test_ac, timeLeft: "", batteryLevel: test_iblevel)
                     item = InternalBattery.status
+                    setStatusBarIfNeeded(for: item)
                 }
             }
         }
@@ -214,9 +252,14 @@ struct BatteryLevelView: View {
     }
 }
 
-func setStatusBar(width: Double) {
+func setStatusBarIfNeeded(for item: iBattery) {
+    let width = Compact.statusBarWidth(for: item)
+    if statusBarItem.button?.frame.size.width != width { setStatusBar(width: width) }
+}
+
+func setStatusBar(width: CGFloat) {
     let iconView = NSHostingView(rootView: mainBatteryView())
-    iconView.frame = NSRect(x: 0, y: 0, width: width, height: 21.5)
+    iconView.frame = NSRect(x: 0, y: 0, width: width, height: Compact.statusBarHeight)
     statusBarItem.button?.subviews.removeAll()
     statusBarItem.button?.addSubview(iconView)
     statusBarItem.button?.frame = iconView.frame

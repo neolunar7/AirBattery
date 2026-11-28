@@ -10,6 +10,7 @@ import WidgetKit
 import UserNotifications
 import IOBluetooth
 import Sparkle
+import ServiceManagement
 
 let fd = FileManager.default
 let ud = UserDefaults.standard
@@ -117,11 +118,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             for jsonUrl in allNearcast {
                 let count = AirBatteryModel.ncGetAll(url: jsonUrl).count
                 if count != 0 {
-                    ncCount += 7
+                    ncCount += Int(Compact.groupGap) + 1
                     ncDeviceCount += count
                 }
             }
-            let menuHeight = CGFloat((max(max(allDevices.count,1)+ncDeviceCount,1)+hiddenRow)*37+30+ncCount)
+            let menuHeight = CGFloat(max(max(allDevices.count,1)+ncDeviceCount,1)+hiddenRow)*Compact.rowPitch+Compact.chromeHeight+CGFloat(ncCount)
+            let menuWidth = Compact.popoverWidth
             let mouse = NSEvent.mouseLocation
             var menuX = mouse.x
             var menuY = mouse.y
@@ -133,28 +135,28 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 case "bottom":
                     // Dock 位于屏幕底部
                     //menuX = menuX + 186 > visibleFrame.maxX ? visibleFrame.maxX - 362 : menuX - 176
-                    if menuX + 186 > visibleFrame.maxX {
-                        menuX = visibleFrame.maxX - 362
-                    } else if menuX - 166 < visibleFrame.minX {
+                    if menuX + menuWidth/2 + 10 > visibleFrame.maxX {
+                        menuX = visibleFrame.maxX - menuWidth - 10
+                    } else if menuX - menuWidth/2 + 10 < visibleFrame.minX {
                         menuX = visibleFrame.minX + 10
                     } else {
-                        menuX = menuX - 176
+                        menuX = menuX - menuWidth/2
                     }
                     menuY = max(menuY, visibleFrame.origin.y) + 20
                 case "right":
                     // Dock 位于屏幕右侧
-                    menuX = menuX + 352 > visibleFrame.maxX ? visibleFrame.maxX - 372 : menuX + 10
+                    menuX = menuX + menuWidth > visibleFrame.maxX ? visibleFrame.maxX - menuWidth - 20 : menuX + 10
                     menuY = max(menuY - menuHeight/2, visibleFrame.origin.y)
                 case "left":
                     // Dock 位于屏幕左侧
-                    menuX = menuX + 352 > visibleFrame.maxX ? visibleFrame.maxX - 372 : menuX
+                    menuX = menuX + menuWidth > visibleFrame.maxX ? visibleFrame.maxX - menuWidth - 20 : menuX
                     menuX = menuX < visibleFrame.origin.x ? visibleFrame.origin.x + 20 : menuX + 10
                     menuY = max(menuY - menuHeight/2, visibleFrame.origin.y)
                 default:
                     print("⚠️ Failed to get Dock orientation!")
                 }
             }
-            contentView.frame = NSRect(x: menuX, y: menuY, width: 352, height: menuHeight)
+            contentView.frame = NSRect(x: menuX, y: menuY, width: menuWidth, height: menuHeight)
             dockWindow = AutoHideWindow(contentRect: contentView.frame, styleMask: [.fullSizeContentView], backing: .buffered, defer: false)
             dockWindow.title = "AirBattery Dock Window"
             dockWindow.level = .popUpMenu
@@ -255,11 +257,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             button.target = self
             let ib = getPowerState()
             let iconView = NSHostingView(rootView: mainBatteryView())
-            if ib.hasBattery && intBattOnStatusBar {
-                iconView.frame = NSRect(x: 0, y: 0, width: 42, height: 21.5)
-            } else {
-                iconView.frame = NSRect(x: 0, y: 0, width: 36, height: 21.5)
-            }
+            iconView.frame = NSRect(x: 0, y: 0, width: Compact.statusBarWidth(for: ib), height: Compact.statusBarHeight)
             button.image = NSImage()
             button.addSubview(iconView)
             button.frame = iconView.frame
