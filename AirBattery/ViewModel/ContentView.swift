@@ -311,7 +311,7 @@ struct popover: View {
             VStack(spacing: 0){
                 if !fromDock {
                     Color.clear
-                        .frame(height: 8.5)
+                        .frame(height: Compact.edgeSpacer)
                         .onHover { hovering in
                             if hovering {
                                 overStack = -1
@@ -326,8 +326,8 @@ struct popover: View {
                             NSApp.terminate(self)
                         }, label: {
                             Image(systemName: "xmark.circle")
-                                .font(.system(size: 14, weight: .light))
-                                .frame(width: 14, height: 14, alignment: .center)
+                                .font(.system(size: Compact.toolbarIcon, weight: .light))
+                                .frame(width: Compact.toolbarIcon, height: Compact.toolbarIcon, alignment: .center)
                                 .foregroundColor(overQuitButton ? .red : .secondary)
                                 .opacity(overQuitButton ? 1 : 0.7)
                         })
@@ -339,8 +339,8 @@ struct popover: View {
                             dockWindow.orderOut(nil)
                         }, label: {
                             Image(systemName: "minus.circle")
-                                .font(.system(size: 14, weight: .light))
-                                .frame(width: 14, height: 14, alignment: .center)
+                                .font(.system(size: Compact.toolbarIcon, weight: .light))
+                                .frame(width: Compact.toolbarIcon, height: Compact.toolbarIcon, alignment: .center)
                                 .foregroundColor(overQuitButton ? .myYellow : .secondary)
                                 .opacity(overQuitButton ? 1 : 0.7)
                         })
@@ -358,8 +358,8 @@ struct popover: View {
                         }
                     }, label: {
                         Image(systemName: "info.circle")
-                            .font(.system(size: 14, weight: .light))
-                            .frame(width: 14, height: 14, alignment: .center)
+                            .font(.system(size: Compact.toolbarIcon, weight: .light))
+                            .frame(width: Compact.toolbarIcon, height: Compact.toolbarIcon, alignment: .center)
                             .foregroundColor(overInfoButton ? .accentColor : .secondary)
                             .opacity(overInfoButton ? 1 : 0.7)
                     })
@@ -372,8 +372,8 @@ struct popover: View {
                         openSettingPanel()
                     }, label: {
                         Image(systemName: "gearshape")
-                            .font(.system(size: 13.6, weight: .light))
-                            .frame(width: 14, height: 14, alignment: .center)
+                            .font(.system(size: Compact.toolbarIcon, weight: .light))
+                            .frame(width: Compact.toolbarIcon, height: Compact.toolbarIcon, alignment: .center)
                             .foregroundColor(overSettButton ? .accentColor : .secondary)
                             .opacity(overSettButton ? 1 : 0.7)
                     })
@@ -396,8 +396,8 @@ struct popover: View {
                             }
                         }, label: {
                             Image(systemName: "antenna.radiowaves.left.and.right.circle")
-                                .font(.system(size: 14, weight: .light))
-                                .frame(width: 14, height: 14, alignment: .center)
+                                .font(.system(size: Compact.toolbarIcon, weight: .light))
+                                .frame(width: Compact.toolbarIcon, height: Compact.toolbarIcon, alignment: .center)
                                 .foregroundColor(overReloButton ? .accentColor : .secondary)
                                 .opacity(overReloButton ? 1 : 0.7)
                         })
@@ -406,8 +406,9 @@ struct popover: View {
                         .onHover{ hovering in overReloButton = hovering }
                     }
                 }
-                .offset(y: -3.5)
                 .padding(.horizontal, 5)
+                .padding(.top, fromDock ? Compact.edgeSpacer : 0)
+                .padding(.bottom, Compact.toolbarGap)
                 .onHover{ hovering in (overStack, overStack2) = (-1, -1) }
                 VStack(alignment:.leading,spacing: 0) {
                     if allDevices.count < 1 && hiddenDevices.count < 1{
@@ -416,27 +417,28 @@ struct popover: View {
                              .resizable()
                              .aspectRatio(contentMode: .fit)
                              .foregroundColor(.blackWhite)
-                             .frame(width: 20, height: 20, alignment: .center)
+                             .frame(width: Compact.deviceIcon, height: Compact.deviceIcon, alignment: .center)
                              Text("No Device Found!")
-                             .font(.system(size: 12))
+                             .font(.system(size: Compact.nameFont))
                              .foregroundColor(.blackWhite)
-                             .frame(height: 24, alignment: .center)
+                             .frame(height: Compact.rowHeight, alignment: .center)
                              .padding(.horizontal, 8)*/
                             let ib = ib2ab(InternalBattery.status)
                             Image(getDeviceIcon(ib))
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                                 .foregroundColor(.blackWhite)
-                                .frame(width: 22, height: 22, alignment: .center)
+                                .frame(width: Compact.deviceIcon, height: Compact.deviceIcon, alignment: .center)
                             Text("\(ib.deviceName)")
-                                .font(.system(size: 12))
+                                .font(.system(size: Compact.nameFont))
+                                .lineLimit(1).truncationMode(.tail)
                                 .foregroundColor(.blackWhite)
-                                .frame(height: 24, alignment: .center)
-                                .padding(.horizontal, 7)
+                                .frame(height: Compact.rowHeight, alignment: .center)
+                                .padding(.horizontal, Compact.nameGap)
                             Spacer()
                         }
-                        .padding(.vertical, 6)
-                        .padding(.horizontal, 11)
+                        .padding(.vertical, Compact.rowVPadding)
+                        .padding(.horizontal, Compact.rowHPadding)
                         .onHover{ hovering in
                             overStack2 = -1
                             overStackNC = -1
@@ -452,9 +454,9 @@ struct popover: View {
                                     Image("blank")
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
-                                        .frame(height: 24, alignment: .center)
-                                        .padding(.vertical, 6)
-                                        .padding(.horizontal, 10)
+                                        .frame(height: Compact.rowHeight, alignment: .center)
+                                        .padding(.vertical, Compact.rowVPadding)
+                                        .padding(.horizontal, Compact.rowHPadding)
                                     Spacer()
                                 }
                             }else{
@@ -463,44 +465,45 @@ struct popover: View {
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
                                         .foregroundColor(.blackWhite)
-                                        .frame(width: 22, height: 22, alignment: .center)
+                                        .frame(width: Compact.deviceIcon, height: Compact.deviceIcon, alignment: .center)
                                     HStack(spacing: 1) {
                                         Text("\(((Date().timeIntervalSince1970 - allDevices[index].lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(allDevices[index].deviceName)")
-                                            .font(.system(size: 12))
+                                            .font(.system(size: Compact.nameFont))
+                                            .lineLimit(1).truncationMode(.tail)
                                             .foregroundColor(.blackWhite)
-                                            .frame(height: 24, alignment: .center)
+                                            .frame(height: Compact.rowHeight, alignment: .center)
                                         Spacer().frame(width: 0.5)
                                         if alertList.map({$0.name}).contains(allDevices[index].deviceName) {
                                             Image(systemName: "bell.fill")
-                                                .font(.system(size: 10))
+                                                .font(.system(size: Compact.badgeFont))
                                                 .foregroundColor(.blackWhite)
                                         }
                                         if pinnedList.contains(allDevices[index].deviceName) {
                                             Image(systemName: "pin.fill")
-                                                .font(.system(size: 10))
+                                                .font(.system(size: Compact.badgeFont))
                                                 .foregroundColor(.blackWhite)
                                                 .offset(y: 0.2)
                                         }
-                                    }.padding(.horizontal, 7)
+                                    }.padding(.horizontal, Compact.nameGap)
                                     Spacer()
                                     if allDevices[index].hasBattery {
                                         if overStack == index {
                                             HStack(spacing: 3) {
                                                 if allDevices[index].deviceID == "@MacInternalBattery" {
                                                     Text(allDevices[index].isCharging != 0 ? "Until Full:" : "Until Empty:")
-                                                        .font(.system(size: 11, weight: .medium))
+                                                        .font(.system(size: Compact.detailFont, weight: .medium))
                                                         .foregroundColor(.secondary)
                                                     Text(InternalBattery.status.timeLeft)
-                                                        .font(.system(size: 11, weight: .medium))
+                                                        .font(.system(size: Compact.detailFont, weight: .medium))
                                                         .foregroundColor(.secondary)
                                                 } else {
                                                     if allDevices[index].realUpdate != 0.0 {
                                                         Text("\(Int((Date().timeIntervalSince1970 - allDevices[index].realUpdate) / 60))"+" mins ago".local)
-                                                            .font(.system(size: 11, weight: .medium))
+                                                            .font(.system(size: Compact.detailFont, weight: .medium))
                                                             .foregroundColor(.secondary)
                                                     } else {
                                                         Text("\(Int((Date().timeIntervalSince1970 - allDevices[index].lastUpdate) / 60))"+" mins ago".local)
-                                                            .font(.system(size: 11, weight: .medium))
+                                                            .font(.system(size: Compact.detailFont, weight: .medium))
                                                             .foregroundColor(.secondary)
                                                     }
                                                 }
@@ -519,7 +522,7 @@ struct popover: View {
                                                     }, label: {
                                                         Image("bell.circle")
                                                             .resizable().scaledToFit()
-                                                            .frame(width: 18, height: 18, alignment: .center)
+                                                            .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                             .foregroundColor(overAlertButton ? .accentColor : .secondary)
                                                     })
                                                     .buttonStyle(PlainButtonStyle())
@@ -539,7 +542,7 @@ struct popover: View {
                                                     }, label: {
                                                         Image("bell.circle.fill")
                                                             .resizable().scaledToFit()
-                                                            .frame(width: 18, height: 18, alignment: .center)
+                                                            .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                             .foregroundColor(overAlertButton ? .accentColor : .secondary)
                                                     })
                                                     .buttonStyle(PlainButtonStyle())
@@ -555,7 +558,7 @@ struct popover: View {
                                                         }, label: {
                                                             Image("pin.circle")
                                                                 .resizable().scaledToFit()
-                                                                .frame(width: 18, height: 18, alignment: .center)
+                                                                .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                                 .foregroundColor(overPinButton ? .accentColor : .secondary)
                                                         })
                                                         .buttonStyle(PlainButtonStyle())
@@ -569,7 +572,7 @@ struct popover: View {
                                                         }, label: {
                                                             Image("pin.circle.fill")
                                                                 .resizable().scaledToFit()
-                                                                .frame(width: 18, height: 18, alignment: .center)
+                                                                .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                                 .foregroundColor(overPinButton ? .accentColor : .secondary)
                                                         })
                                                         .buttonStyle(PlainButtonStyle())
@@ -587,7 +590,7 @@ struct popover: View {
                                                     }, label: {
                                                         Image("list.clipboard.fill.circle")
                                                             .resizable().scaledToFit()
-                                                            .frame(width: 18, height: 18, alignment: .center)
+                                                            .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                             .foregroundColor(overCopyButton ? .accentColor : .secondary)
                                                     })
                                                     .buttonStyle(PlainButtonStyle())
@@ -607,7 +610,7 @@ struct popover: View {
                                                     }, label: {
                                                         Image("eye.slash.circle")
                                                             .resizable().scaledToFit()
-                                                            .frame(width: 18, height: 18, alignment: .center)
+                                                            .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                             .foregroundColor(overHideButton ? .accentColor : .secondary)
                                                     })
                                                     .buttonStyle(PlainButtonStyle())
@@ -617,14 +620,14 @@ struct popover: View {
                                         } else {
                                             Text("\(allDevices[index].batteryLevel)%")
                                                 .foregroundColor((allDevices[index].batteryLevel <= 10) ? Color.darkMyRed : .primary)
-                                                .font(.system(size: 11))
+                                                .font(.system(size: Compact.detailFont))
                                             BatteryView(item: allDevices[index])
                                                 .scaleEffect(0.85)
                                         }
                                     }
                                 }
-                                .padding(.vertical, 6)
-                                .padding(.horizontal, 10)
+                                .padding(.vertical, Compact.rowVPadding)
+                                .padding(.horizontal, Compact.rowHPadding)
                                 .background(overStack == index ? Color.blackWhite.opacity(0.15) : .clear)//.cornerRadius(4)
                                 .clipShape(RoundedCornersShape(radius: 2.9, corners: index == allDevices.count - (hiddenDevices.count > 0 ? 0 : 1) ? [.bottomLeft, .bottomRight] : (index == 0 ? [.topLeft, .topRight] : [])))
                                 .onHover{ hovering in
@@ -717,13 +720,13 @@ struct popover: View {
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                                 .foregroundColor(.blackWhite)
-                                .frame(width: 22, height: 22, alignment: .center)
-                                .padding(.vertical, 6)
+                                .frame(width: Compact.deviceIcon, height: Compact.deviceIcon, alignment: .center)
+                                .padding(.vertical, Compact.rowVPadding)
                             Text("Hidden Device:")
-                                .font(.system(size: 12))
+                                .font(.system(size: Compact.nameFont))
                                 .foregroundColor(.blackWhite)
-                                .frame(height: 24, alignment: .center)
-                                .padding(.horizontal, 10)
+                                .frame(height: Compact.rowHeight, alignment: .center)
+                                .padding(.horizontal, Compact.rowHPadding)
                             Spacer()
                             ForEach(hiddenDevices.indices, id: \.self) { index in
                                 if !hidden2.contains(index){
@@ -740,9 +743,9 @@ struct popover: View {
                                         Image(getDeviceIcon(hiddenDevices[index]))
                                             .resizable()
                                             .aspectRatio(contentMode: .fit)
-                                            .frame(width: 20, height: 20, alignment: .center)
-                                            .padding(.vertical, 4)
-                                            .padding(.horizontal, 4)
+                                            .frame(width: Compact.deviceIcon, height: Compact.deviceIcon, alignment: .center)
+                                            .padding(.vertical, 2)
+                                            .padding(.horizontal, 2)
                                             .background(overStack2 == index ? Color.blackWhite.opacity(0.15) : .clear).cornerRadius(2.5)
                                             .onHover{ hovering in
                                                 overStack = -1
@@ -757,7 +760,7 @@ struct popover: View {
                             }
                         }
                         .padding(.vertical, 1)
-                        .padding(.horizontal, 10)
+                        .padding(.horizontal, Compact.rowHPadding)
                         .onHover{ hovering in overStack = -1 }
                     }
                 }
@@ -769,7 +772,6 @@ struct popover: View {
                         .padding(.horizontal, 5)
                         .opacity(0.23)
                 )
-                .offset(y: 2.5)
                 if nearCast {
                     ForEach(allNearcast.indices, id: \.self) { index in
                         let devices = AirBatteryModel.ncGetAll(url: allNearcast[index])
@@ -784,7 +786,7 @@ struct popover: View {
                 }
                 if !fromDock {
                     Color.clear
-                        .frame(height: 8.5)
+                        .frame(height: Compact.edgeSpacer)
                         .onHover { hovering in
                             if hovering {
                                 overStack = -1
@@ -795,7 +797,7 @@ struct popover: View {
                 }
             }
         }
-        .frame(width: 352)
+        .frame(width: Compact.popoverWidth)
         .onAppear { allDevices = allDevice }
         .onReceive(mainTimer) { t in
             if !fromDock && menuPopover.isShown {
@@ -823,7 +825,7 @@ struct nearcastView: View {
     @State private var pinnedList = (ud.object(forKey: "pinnedList") ?? []) as! [String]
     
     var body: some View {
-        Spacer().frame(height: 8)
+        Spacer().frame(height: Compact.groupGap)
         VStack(spacing: 0){
             ForEach(devices.indices, id: \.self) { index in
                 VStack(spacing: 0){
@@ -832,31 +834,32 @@ struct nearcastView: View {
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .foregroundColor(.blackWhite)
-                            .frame(width: 22, height: 22, alignment: .center)
+                            .frame(width: Compact.deviceIcon, height: Compact.deviceIcon, alignment: .center)
                         HStack(spacing: 1) {
                             Text("\(((Date().timeIntervalSince1970 - devices[index].lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(devices[index].deviceName)")
-                                .font(.system(size: 12))
+                                .font(.system(size: Compact.nameFont))
+                                .lineLimit(1).truncationMode(.tail)
                                 .foregroundColor(.blackWhite)
-                                .frame(height: 24, alignment: .center)
-                                .padding(.horizontal, 7)
+                                .frame(height: Compact.rowHeight, alignment: .center)
+                                .padding(.horizontal, Compact.nameGap)
                             Spacer().frame(width: 0.5)
                             if alertList.map({$0.name}).contains(devices[index].deviceName) {
                                 Image(systemName: "bell.fill")
-                                    .font(.system(size: 10))
+                                    .font(.system(size: Compact.badgeFont))
                                     .foregroundColor(.blackWhite)
                             }
                             if pinnedList.contains(devices[index].deviceName) {
                                 Image(systemName: "pin.fill")
-                                    .font(.system(size: 10))
+                                    .font(.system(size: Compact.badgeFont))
                                     .foregroundColor(.blackWhite)
                                     .offset(y: 0.2)
                             }
-                        }.padding(.horizontal, 7)
+                        }.padding(.horizontal, Compact.nameGap)
                         if overStackNC == mainIndex && overStack == index {
                             Spacer()
                             HStack(spacing: 3) {
                                 Text("\(Int((Date().timeIntervalSince1970 - devices[index].lastUpdate) / 60))"+" mins ago".local)
-                                    .font(.system(size: 11))
+                                    .font(.system(size: Compact.detailFont))
                                 if devices[index].hasBattery {
                                     Spacer().frame(width: 1)
                                     if !alertList.map({$0.name}).contains(devices[index].deviceName) {
@@ -873,7 +876,7 @@ struct nearcastView: View {
                                         }, label: {
                                             Image("bell.circle")
                                                 .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
+                                                .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                 .foregroundColor(overAlertButton ? .accentColor : .secondary)
                                         })
                                         .buttonStyle(PlainButtonStyle())
@@ -893,7 +896,7 @@ struct nearcastView: View {
                                         }, label: {
                                             Image("bell.circle.fill")
                                                 .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
+                                                .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                 .foregroundColor(overAlertButton ? .accentColor : .secondary)
                                         })
                                         .buttonStyle(PlainButtonStyle())
@@ -908,7 +911,7 @@ struct nearcastView: View {
                                         }, label: {
                                             Image("pin.circle")
                                                 .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
+                                                .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                 .foregroundColor(overPinButton ? .accentColor : .secondary)
                                         })
                                         .buttonStyle(PlainButtonStyle())
@@ -922,7 +925,7 @@ struct nearcastView: View {
                                         }, label: {
                                             Image("pin.circle.fill")
                                                 .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
+                                                .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                 .foregroundColor(overPinButton ? .accentColor : .secondary)
                                         })
                                         .buttonStyle(PlainButtonStyle())
@@ -937,7 +940,7 @@ struct nearcastView: View {
                                         }, label: {
                                             Image("list.clipboard.fill.circle")
                                                 .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
+                                                .frame(width: Compact.actionIcon, height: Compact.actionIcon, alignment: .center)
                                                 .foregroundColor(overCopyButton ? .accentColor : .secondary)
                                         })
                                         .buttonStyle(PlainButtonStyle())
@@ -950,14 +953,14 @@ struct nearcastView: View {
                             if devices[index].hasBattery {
                                 Text("\(devices[index].batteryLevel)%")
                                     .foregroundColor((devices[index].batteryLevel <= 10) ? Color.darkMyRed : .primary)
-                                    .font(.system(size: 11))
+                                    .font(.system(size: Compact.detailFont))
                                 BatteryView(item: devices[index])
                                     .scaleEffect(0.85)
                             }
                         }
                     }
-                    .padding(.vertical, 6)
-                    .padding(.horizontal, 10)
+                    .padding(.vertical, Compact.rowVPadding)
+                    .padding(.horizontal, Compact.rowHPadding)
                     .onHover{ hovering in overStack = index }
                 }
                 .background((overStackNC == mainIndex && overStack == index) ? Color.blackWhite.opacity(0.15) : .clear)
@@ -974,7 +977,6 @@ struct nearcastView: View {
                 .padding(.horizontal, 5)
                 .opacity(0.23)
         )
-        .offset(y: 2.5)
     }
 
 }
