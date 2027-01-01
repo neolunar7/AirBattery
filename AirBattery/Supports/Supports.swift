@@ -614,6 +614,8 @@ func getDeviceIcon(_ d: Device) -> String {
         return "headphones"
     case "Speaker":
         return "hifispeaker.fill"
+    case "Microphone":
+        return "mic.fill"
     case "ApplePencil":
         ///Model list: https://theapplewiki.com/wiki/List_of_Apple_Pencils
         if let model = d.deviceModel {

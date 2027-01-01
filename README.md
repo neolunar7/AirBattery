@@ -50,12 +50,25 @@ brew install lihaoyun6/tap/airbattery
 **5. Why does AirBattery need Bluetooth permission?**
 > AirBattery needs Bluetooth to capture packets from peripheral devices in order to parse their battery information.  
 
+**6. How is the DJI Mic Mini battery read, and how accurate is it?**
+> While a DJI Mic Mini / Mini 2 receiver (USB `2ca3:4011`) is plugged in, AirBattery reads the status it streams over USB once per refresh interval. It sends no commands and does not touch the audio interfaces. Each linked transmitter is shown as its own device (`... TX1`, `... TX2`).  
+> The transmitter reports only 7 steps, so the percentage is an approximation:
+>
+> | Step | 1 (full) | 2 | 3 | 4 | 5 | 6 (low) | 7 (about to shut off) |
+> | --- | --- | --- | --- | --- | --- | --- | --- |
+> | Shown | 100% | 83% | 67% | 50% | 33% | 17% | 5% |
+>
+> The batteries of the receiver and the charging case are not shown.  
+
 ## Donate
 <img src="./img/donate.png" width="350"/>
 
 ## Thanks
 [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) @libimobiledevice  
 > AirBattery uses executable files and runtime libraries compiled from libimobiledevice based on version `73b6fd1`. Feel free to compile and replace them if in doubt.
+
+[dji-mic-bar](https://github.com/zamai/dji-mic-bar) @zamai, [dji-mic-mo](https://github.com/usokawa/dji-mic-mo) @usokawa  
+> The DJI Mic receiver protocol is based on these projects. See [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).
 
 [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) @nikias  
 > AirBattery uses executable files compiled based on this source code. Feel free to compile and replace them if in doubt.  

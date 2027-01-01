@@ -60,6 +60,9 @@
 		18EF7E632C141CB70065A9E1 /* BatteryWidget3.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18EF7E622C1414A50065A9E1 /* BatteryWidget3.swift */; };
 		18F615F32B763DD800873AA4 /* BLEBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F615F22B763DD800873AA4 /* BLEBattery.swift */; };
 		18F615F92B76439300873AA4 /* AirBatteryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F615F82B76439300873AA4 /* AirBatteryModel.swift */; };
+		D1A000000000000000000001 /* DJIMicProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A000000000000000000003 /* DJIMicProtocol.swift */; };
+		D1A000000000000000000002 /* DJIMicBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A000000000000000000004 /* DJIMicBattery.swift */; };
+		D1A000000000000000000005 /* DJIMicProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A000000000000000000003 /* DJIMicProtocol.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -168,10 +171,14 @@
 		18EF7E622C1414A50065A9E1 /* BatteryWidget3.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryWidget3.swift; sourceTree = "<group>"; };
 		18F615F22B763DD800873AA4 /* BLEBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEBattery.swift; sourceTree = "<group>"; };
 		18F615F82B76439300873AA4 /* AirBatteryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirBatteryModel.swift; sourceTree = "<group>"; };
+		D1A000000000000000000003 /* DJIMicProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DJIMicProtocol.swift; sourceTree = "<group>"; };
+		D1A000000000000000000004 /* DJIMicBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DJIMicBattery.swift; sourceTree = "<group>"; };
+		D1A000000000000000000006 /* AirBatteryTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AirBatteryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		184ADED22DDB2B37004791F0 /* abt */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = abt; sourceTree = "<group>"; };
+		D1A000000000000000000007 /* AirBatteryTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = AirBatteryTests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -241,6 +248,7 @@
 				18283DA22B854776009B1B13 /* AirBatteryHelper */,
 				184ADED22DDB2B37004791F0 /* abt */,
 				18892A872B81F8320017377E /* Frameworks */,
+				D1A000000000000000000007 /* AirBatteryTests */,
 				1841D44C2AA6071C0022A1BE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -252,6 +260,7 @@
 				18892A862B81F8320017377E /* AirBatteryWidgetExtension.appex */,
 				18283DA12B854776009B1B13 /* AirBatteryHelper.app */,
 				184ADED12DDB2B37004791F0 /* abt */,
+				D1A000000000000000000006 /* AirBatteryTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -330,6 +339,8 @@
 				18347DC92B882C6400A78DF6 /* MagicBattery.swift */,
 				185E382C2C2733B9005578EC /* BTDBattery.swift */,
 				18F615F22B763DD800873AA4 /* BLEBattery.swift */,
+				D1A000000000000000000003 /* DJIMicProtocol.swift */,
+				D1A000000000000000000004 /* DJIMicBattery.swift */,
 				18F615F82B76439300873AA4 /* AirBatteryModel.swift */,
 			);
 			path = BatteryInfo;
@@ -431,6 +442,24 @@
 			productReference = 18892A862B81F8320017377E /* AirBatteryWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		D1A000000000000000000008 /* AirBatteryTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D1A00000000000000000000A /* Build configuration list for PBXNativeTarget "AirBatteryTests" */;
+			buildPhases = (
+				D1A000000000000000000009 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D1A000000000000000000007 /* AirBatteryTests */,
+			);
+			name = AirBatteryTests;
+			productName = AirBatteryTests;
+			productReference = D1A000000000000000000006 /* AirBatteryTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -479,6 +508,7 @@
 				18892A852B81F8320017377E /* AirBatteryWidgetExtension */,
 				18283DA02B854776009B1B13 /* AirBatteryHelper */,
 				184ADED02DDB2B37004791F0 /* abt */,
+				D1A000000000000000000008 /* AirBatteryTests */,
 			);
 		};
 /* End PBXProject section */
@@ -552,6 +582,8 @@
 				185E382D2C2733B9005578EC /* BTDBattery.swift in Sources */,
 				18347DCE2B88417500A78DF6 /* BatteryView.swift in Sources */,
 				18347DCA2B882C6500A78DF6 /* MagicBattery.swift in Sources */,
+				D1A000000000000000000001 /* DJIMicProtocol.swift in Sources */,
+				D1A000000000000000000002 /* DJIMicBattery.swift in Sources */,
 				1841D47D2AAA20F80022A1BE /* InternalBattery.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -578,6 +610,14 @@
 				18892A902B81F8320017377E /* BatteryWidget.swift in Sources */,
 				180B1C0E2C1204E400DDB570 /* AppIntent.swift in Sources */,
 				18B8E5C92B83C9AD00A20D03 /* BatteryWidget2.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D1A000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1A000000000000000000005 /* DJIMicProtocol.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -976,6 +1016,32 @@
 			};
 			name = Release;
 		};
+		D1A00000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lihaoyun6.AirBatteryTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D1A00000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lihaoyun6.AirBatteryTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1020,6 +1086,15 @@
 			buildConfigurations = (
 				18892A9B2B81F8330017377E /* Debug */,
 				18892A9C2B81F8330017377E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D1A00000000000000000000A /* Build configuration list for PBXNativeTarget "AirBatteryTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D1A00000000000000000000B /* Debug */,
+				D1A00000000000000000000C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
